@@ -217,6 +217,7 @@ a {
 }
 
 .nav-link {
+    text-transform: uppercase;
     font-family: var(--font-label);
     font-size: 12px;
     line-height: 16px;
@@ -296,6 +297,9 @@ a {
 }
 
 .hero__cta-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
     padding-top: 2rem;
 }
 
@@ -706,10 +710,17 @@ a {
     font-size: 10px;
     line-height: 16px;
 }
-
+.skill-icon.center {
+    grid-column: 1 / -1;          /* mobile (2 columns): use the full row */
+}
 /* ==========================================================================
    Responsive breakpoints (Tailwind defaults: md = 768px, lg = 1024px)
    ========================================================================== */
+@media (min-width: 768px) {
+    .skill-icon.center {
+        grid-column: 2 / span 2;  /* desktop (4 columns): the two middle columns */
+    }
+}
 @media (min-width: 768px) {
     body {
         padding-bottom: 0;
@@ -823,4 +834,383 @@ a {
 
 @keyframes loadProgress {
   to { width: 100%; }
+}
+
+/* ==========================================================================
+   Download CV button (black, white border + text)
+   ========================================================================== */
+.btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ffffff;
+    background-color: #000000;
+    color: #ffffff;
+    font-family: var(--font-label);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-outline:hover {
+    background-color: #1c1b1c;
+}
+
+/* Contact: email row (was inline styles) */
+.contact__mail-icon {
+    font-size: 2rem;
+    vertical-align: middle;
+}
+
+.contact__mail-link {
+    display: inline-block;
+    text-align: center;
+}
+
+.contact__form button:disabled {
+    cursor: wait;
+    background-color: #a3a3a3;
+}
+
+/* ==========================================================================
+   Project modal
+   ========================================================================== */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.55);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    animation: modalFade 0.25s ease;
+}
+
+.modal {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    width: min(100%, 1040px);
+    height: min(86vh, 580px);
+    background-color: var(--color-surface-container-low);
+    border: 1px solid #3d3d42;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    outline: none;
+    animation: modalPop 0.3s ease;
+}
+
+.modal__gallery {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem;
+    min-width: 0;
+}
+
+.modal__info {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+    min-height: 0;
+    padding: 2rem 2rem 1.5rem;
+    border-left: 1px solid var(--color-outline-variant);
+}
+
+.modal__close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--color-on-surface-variant);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.modal__close:hover {
+    color: #ffffff;
+    border-color: var(--color-outline-variant);
+}
+
+.modal__title {
+    font-family: var(--font-display);
+    font-size: 40px;
+    line-height: 48px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--color-on-surface);
+    margin: 0;
+    padding-right: 2.5rem;
+}
+
+.modal__desc {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    margin: 0;
+    padding-right: 0.5rem;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 26px;
+    color: var(--color-on-surface-variant);
+}
+
+.modal__stack {
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-surface-container-highest);
+}
+
+.modal__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+}
+.modal__desc {
+    white-space: pre-line;  /* keeps your line breaks / blank lines */
+    /* ...rest stays the same */
+}
+
+/* Image slider */
+.slider {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background-color: var(--color-surface-container-lowest);
+    border: 1px solid var(--color-outline-variant);
+    overflow: hidden;
+}
+.slider__track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.45s ease;
+}
+.slider__img {
+    flex: 0 0 100%;   /* each image takes exactly the full slider width */
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.slider__btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid #3d3d42;
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.slider__btn:hover {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.slider__btn--prev { left: 0.5rem; }
+.slider__btn--next { right: 0.5rem; }
+
+.slider__dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.slider__dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 1px solid #ffffff;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.slider__dot--active {
+    background: #ffffff;
+}
+
+/* Visit / GitHub buttons */
+.modal__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.btn-modal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 52px;
+    padding: 10px 12px;
+    border: 1px solid #ffffff;
+    font-family: var(--font-label);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.btn-modal__row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-modal__row .material-symbols-outlined {
+    font-size: 16px;
+}
+
+.btn-modal--solid {
+    background-color: var(--color-button-bg);
+    border-color: #3d3d42;
+    color: #000000;
+}
+
+.btn-modal--solid:hover {
+    background-color: #c8c6c8;
+}
+
+.btn-modal--outline {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.btn-modal--outline:hover {
+    background-color: #1c1b1c;
+}
+
+.btn-modal--off {
+    background: transparent;
+    border: 1px dashed var(--color-outline-variant);
+    color: var(--color-outline);
+    cursor: not-allowed;
+}
+
+.btn-modal__soon {
+    font-size: 10px;
+    color: var(--color-on-primary-container);
+}
+
+@keyframes modalFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: translateY(12px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ==========================================================================
+   Toast (contact form feedback, bottom right)
+   ========================================================================== */
+.toast {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: min(24rem, calc(100vw - 3rem));
+    padding: 0.85rem 1rem;
+    background-color: var(--color-surface-container-high);
+    border: 1px solid #3d3d42;
+    border-left-width: 3px;
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    animation: toastIn 0.3s ease;
+}
+
+.toast--success { border-left-color: #7bc47f; }
+.toast--success .toast__icon { color: #7bc47f; }
+.toast--error { border-left-color: #e57373; }
+.toast--error .toast__icon { color: #e57373; }
+
+.toast__close {
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--color-on-surface-variant);
+    cursor: pointer;
+}
+
+.toast__close .material-symbols-outlined,
+.toast__icon {
+    font-size: 20px;
+}
+
+@keyframes toastIn {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* ==========================================================================
+   Small screens
+   ========================================================================== */
+@media (max-width: 767px) {
+    .modal {
+        grid-template-columns: 1fr;
+        height: auto;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .modal__info {
+        border-left: none;
+        border-top: 1px solid var(--color-outline-variant);
+    }
+
+    .modal__desc {
+        overflow: visible;
+    }
+
+    .modal__close {
+        top: 0.5rem;
+        right: 0.5rem;
+    }
+
+    .contact__content {
+        grid-template-columns: 1fr;
+    }
+
+    .contact__socials-icons {
+        font-size: 4rem;
+    }
+
+    .toast {
+        bottom: 5.5rem; /* sits above the mobile bottom nav */
+    }
 }
